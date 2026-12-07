@@ -48,3 +48,19 @@ dotnet add package SunamoRandom
 ## License
 
 MIT
+
+<!-- sunamo:test-coverage:start -->
+## Test coverage
+
+| Metric | Value |
+|---|---|
+| Method | static |
+| Test projects | 1 |
+| Public types referenced by tests | 1/3 (33.3 %) |
+| Public methods referenced by tests | 1/18 (5.6 %) |
+| Line coverage | n/a |
+| Branch coverage | n/a |
+| Generated (UTC) | 2026-11-22 21:24 |
+
+<!-- sunamo:test-coverage:data {"package":"SunamoRandom","container":"pinp","testProjects":1,"publicTypes":3,"typesReferencedByTests":1,"publicMethods":18,"methodsReferencedByTests":1,"lineRate":null,"branchRate":null,"method":"static","generatedUtc":"2026-11-22 21:24"} -->
+<!-- sunamo:test-coverage:end -->
