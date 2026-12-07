@@ -49,7 +49,7 @@ public static partial class RandomHelper
     private static char RandomNumberChar()
     {
         LetterAndDigitCharService letterAndDigitChar = new LetterAndDigitCharService();
-        return RandomElementOfCollection(letterAndDigitChar.AllChars)[0];
+        return RandomElementOfCollection(letterAndDigitChar.AllChars);
     }
 
     private static string RandomNumberString(int length)
@@ -132,16 +132,7 @@ public static partial class RandomHelper
         return result;
     }
 
-    /// <summary>
-    /// Random element of collection.
-    /// </summary>
-    /// <param name="array">The array.</param>
-    /// <returns>The random element of collection result.</returns>
-    public static string RandomElementOfCollection(Array array)
-    {
-        var index = RandomInt(array.Length);
-        return array.GetValue(index)?.ToString() ?? string.Empty;
-    }
+
 
     // Generates a random string without special characters containing only lowercase/uppercase letters and digits.
     // Call ToLower when saving to DB. Newly calls ToLower automatically.
@@ -181,7 +172,7 @@ public static partial class RandomHelper
     public static char RandomCharWithoutSpecial()
     {
         LetterAndDigitCharService letterAndDigitChar = new LetterAndDigitCharService();
-        return RandomElementOfCollection(letterAndDigitChar.AllCharsWithoutSpecial)[0];
+        return RandomElementOfCollection(letterAndDigitChar.AllCharsWithoutSpecial);
     }
 
     /// <summary>
@@ -317,18 +308,18 @@ public static partial class RandomHelper
     public static char RandomChar()
     {
         LetterAndDigitCharService letterAndDigitChar = new();
-        return RandomElementOfCollection(letterAndDigitChar.AllChars)[0];
+        return RandomElementOfCollection(letterAndDigitChar.AllChars);
     }
 
     /// <summary>
-    /// Random element of collection.
+    /// Returns a random element of a list or array.
     /// </summary>
-    /// <param name="letterAndDigitChar.AllChars">The letter and digit char all chars.</param>
-    /// <returns>The random element of collection result.</returns>
-    public static string RandomElementOfCollection(IList list)
+    /// <typeparam name="T">The element type.</typeparam>
+    /// <param name="list">The non-empty list.</param>
+    /// <returns>The chosen element.</returns>
+    public static T RandomElementOfCollection<T>(IList<T> list)
     {
-        var index = RandomInt(list.Count);
-        return list[index]?.ToString() ?? string.Empty;
+        return list[RandomInt(list.Count)];
     }
 
     /// <summary>
